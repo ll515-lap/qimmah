@@ -48,3 +48,14 @@ if(calc){
   }
   service.onchange=()=>{qty.value=1;update()};qty.oninput=update;update();
 }
+
+// الجوال: نعرض سلسلة الجبال كاملة
+const narrow=matchMedia('(max-width: 700px)');
+function fit(){
+  const n=narrow.matches;
+  scene.querySelectorAll('.far,.mid,.near').forEach(s=>s.setAttribute('preserveAspectRatio',n?'none':'xMidYMax slice'));
+  const sky=scene.querySelector('.sky');
+  sky.setAttribute('viewBox',n?'600 0 600 1300':'0 0 1440 600');
+  sky.setAttribute('preserveAspectRatio',n?'xMaxYMin meet':'xMidYMax slice');
+}
+narrow.addEventListener('change',fit);fit();

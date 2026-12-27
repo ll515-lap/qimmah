@@ -78,3 +78,8 @@ section>h2,main>h1{width:fit-content;margin-inline:auto;margin-bottom:18px;paddi
   .climb li:nth-child(2){margin-inline-start:10%}.climb li:nth-child(3){margin-inline-start:20%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:700px){
+  .scene{height:42vh}
+  .layer.far,.layer.mid,.layer.near{bottom:-25px;height:calc(100% + 25px)}
+  .layer.sky{top:calc(-58vh + 70px);bottom:auto;height:100vh}
+}
