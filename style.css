@@ -40,3 +40,9 @@ dialog img{max-width:90vw;max-height:80vh;border-radius:10px}
 dialog button{font-size:28px;border:0;background:#fff;border-radius:50%;width:44px;height:44px;margin-bottom:8px;cursor:pointer}
 footer{margin-top:50px;padding:20px;background:#d9d2c7}
 .wa-fixed{position:fixed;bottom:16px;right:16px;padding:10px 18px;border-radius:50px;text-decoration:none;font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+
+/* خلفية الجبال */
+body{background:linear-gradient(#e9d6cf,#d0beb7 60%,#c4aca4) fixed;min-height:100vh;isolation:isolate}
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:75vh;z-index:-1;pointer-events:none;background:url(mountains.svg) center bottom/cover no-repeat}
+footer{position:relative;background:#3b2e2b;color:#f4eeeb}
+section>h2,main>h1{width:fit-content;margin-inline:auto;margin-bottom:18px;padding:2px 22px;border-radius:50px;background:rgba(244,238,235,.85)}
