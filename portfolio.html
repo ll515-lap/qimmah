@@ -3,217 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>معرض الأعمال – قِمّة | Qimmah</title>
-
-<style>
-
-body {
-    font-family: "Cairo", sans-serif;
-    background-color: #c8bcb8;
-    margin: 0;
-    text-align: center;
-}
-
-/* العنوان */
-h2 {
-    margin-top: 40px;
-    font-size: 26px;
-}
-
-/* الفلتر */
-.filter-buttons {
-    margin: 20px 0;
-}
-
-.filter-buttons button {
-    margin: 5px;
-    padding: 8px 15px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    background: #d8d3c4;
-}
-
-/* الشبكة */
-.portfolio-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    padding: 40px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-/* الكرت */
-.portfolio-item {
-    background: #fff;
-    padding: 15px;
-    border-radius: 14px;
-    transition: 0.25s;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-.portfolio-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-}
-
-/* الصور (مضبوطة) */
-.portfolio-item img {
-    width: 100%;
-    height: 180px;
-    object-fit: contain;
-    background: #f2f2f2;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-/* زر */
-.order-btn {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 8px 16px;
-    background: #2f2f2f;
-    color: #fff;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-/* الرجوع */
-.back-link {
-    display: block;
-    margin: 30px;
-    text-decoration: none;
-    color: #333;
-}
-
-/* المودال (مخفي صح) */
-.modal {
-    display: none;
-    position: fixed;
-    background: rgba(0,0,0,0.8);
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-.modal img {
-    max-width: 85%;
-    border-radius: 10px;
-}
-
-.close {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    color: white;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-#footer {
-  background-color: #d9d2c7;
-  padding: 20px;
-  margin-top: 50px;
-}
-
-
-</style>
+<meta name="description" content="نماذج من أعمال قِمّة في تصميم اللوقو والعروض التقديمية وتنسيق البحوث.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="معرض الأعمال – قِمّة | Qimmah">
+<meta property="og:description" content="نماذج من أعمال قِمّة في تصميم اللوقو والعروض التقديمية وتنسيق البحوث.">
+<meta property="og:url" content="https://qimmah-store.vercel.app/portfolio.html">
+<meta property="og:image" content="https://qimmah-store.vercel.app/images/brand.png">
+<link rel="icon" href="images/brand.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<h2>معرض أعمال قِمّة</h2>
-
-<!-- الفلترة -->
-<div class="filter-buttons">
-<button onclick="filter('all')">الكل</button>
-<button onclick="filter('logo')">لوقو</button>
-<button onclick="filter('ppt')">عروض</button>
-<button onclick="filter('video')">مونتاج</button>
+<nav class="nav">
+  <a class="brand" href="index.html"><img src="images/brand.png" alt="">قِمّة</a>
+  <div><a href="index.html#services">الخدمات</a><a href="portfolio.html">أعمالنا</a><a href="index.html#faq">أسئلة</a></div>
+</nav>
+<main>
+<h1>معرض أعمال قِمّة</h1>
+<div class="filters">
+  <button type="button" data-f="all" aria-pressed="true">الكل</button>
+  <button type="button" data-f="logo" aria-pressed="false">لوقو</button>
+  <button type="button" data-f="ppt" aria-pressed="false">عروض</button>
+  <button type="button" data-f="format" aria-pressed="false">تنسيق</button>
 </div>
-
-<!-- الأعمال -->
-<div class="portfolio-container">
-
-<div class="portfolio-item" data-type="logo">
-<img src="logo2.png" onclick="openModal(this.src)">
-<p>تصميم لوقو – ستايل بسيط وراقي</p>
-<a href="https://wa.me/966537439959" class="order-btn">اطلب</a>
+<div class="grid">
+  <article class="card work" data-type="logo">
+    <button class="zoom" type="button"><img src="images/logo-n.webp" alt="تصميم لوقو – ستايل بسيط وراقي" loading="lazy"></button>
+    <p>تصميم لوقو – ستايل بسيط وراقي</p>
+    <a class="btn" href="https://wa.me/966537439959?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%84%D9%88%D9%82%D9%88" target="_blank" rel="noopener">اطلب مثله</a>
+  </article>
+  <article class="card work" data-type="logo">
+    <button class="zoom" type="button"><img src="images/logo-litha.webp" alt="تصميم لوقو – ستايل أنيق وجذاب" loading="lazy"></button>
+    <p>تصميم لوقو – ستايل أنيق وجذاب</p>
+    <a class="btn" href="https://wa.me/966537439959?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%84%D9%88%D9%82%D9%88" target="_blank" rel="noopener">اطلب مثله</a>
+  </article>
+  <article class="card work" data-type="ppt">
+    <button class="zoom" type="button"><img src="images/slide-riyadh.webp" alt="عرض تقديمي – أنيق ومناسب" loading="lazy"></button>
+    <p>عرض تقديمي – أنيق ومناسب</p>
+    <a class="btn" href="https://wa.me/966537439959?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%D9%8A" target="_blank" rel="noopener">اطلب مثله</a>
+  </article>
+  <article class="card work" data-type="format">
+    <button class="zoom" type="button"><img src="images/research-redsea.webp" alt="تنسيق بحث – مرتب وواضح" loading="lazy"></button>
+    <p>تنسيق بحث – مرتب وواضح</p>
+    <a class="btn" href="https://wa.me/966537439959?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D8%A8%D8%AD%D8%AB" target="_blank" rel="noopener">اطلب مثله</a>
+  </article>
 </div>
-
-<div class="portfolio-item" data-type="logo">
-<img src="LOGO3.png" onclick="openModal(this.src)">
-<p>تصميم لوقو – ستايل أنيق وجذاب</p>
-<a href="https://wa.me/966537439959" class="order-btn">اطلب</a>
-</div>
-
-<div class="portfolio-item" data-type="ppt">
-<img src="rr.png" onclick="openModal(this.src)">
-<p>عرض تقديمي – أنيق ومناسب</p>
-<a href="https://wa.me/966537439959" class="order-btn">اطلب</a>
-</div>
-
-<div class="portfolio-item" data-type="video">
-<img src="images/work3.jpg" onclick="openModal(this.src)">
-<p>مونتاج فيديو – إخراج جميل</p>
-<a href="https://wa.me/966537439959" class="order-btn">اطلب</a>
-</div>
-
-<div class="portfolio-item" data-type="ppt">
-<img src="zz.jpeg" onclick="openModal(this.src)">
-<p>تنسيق بحث – مرتب وواضح</p>
-<a href="https://wa.me/966537439959" class="order-btn">اطلب</a>
-</div>
-
-</div>
-
-<!-- المودال -->
-<div id="modal" class="modal">
-<span class="close" onclick="closeModal()">×</span>
-<img id="modal-img">
-</div>
-
-<a href="index.html" class="back-link">← الرجوع للصفحة الرئيسية</a>
-
+</main>
+<dialog id="modal" aria-label="عرض الصورة">
+  <form method="dialog"><button aria-label="إغلاق">×</button></form>
+  <img id="modal-img" alt="">
+</dialog>
+<footer>© <span id="year">2026</span> قِمّة | Qimmah – جميع الحقوق محفوظة</footer>
+<a class="wa-fixed" href="https://wa.me/966537439959?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script>
-
-/* فلترة */
-function filter(type){
-let items = document.querySelectorAll(".portfolio-item");
-
-items.forEach(item=>{
-item.style.display =
-(type === "all" || item.dataset.type === type)
-? "block" : "none";
-});
-}
-
-/* مودال */
-function openModal(src){
-document.getElementById("modal").style.display = "flex";
-document.getElementById("modal-img").src = src;
-}
-
-function closeModal(){
-document.getElementById("modal").style.display = "none";
-}
-
+const filters=document.querySelectorAll('.filters button');
+filters.forEach(b=>b.addEventListener('click',()=>{
+  filters.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.work').forEach(w=>w.hidden=b.dataset.f!=='all'&&w.dataset.type!==b.dataset.f);
+}));
+const modal=document.getElementById('modal'),big=document.getElementById('modal-img');
+document.querySelectorAll('.zoom img').forEach(i=>i.parentElement.addEventListener('click',()=>{big.src=i.src;big.alt=i.alt;modal.showModal();}));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
 </script>
-
-<footer id="footer">
-<p>© 2025 قِمّة | Qimmah – جميع الحقوق محفوظة</p>
-</footer>
-
 </body>
 </html>
-
-
-
-
