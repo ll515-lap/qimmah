@@ -1,0 +1,50 @@
+// الجبال المتحركة والوضع الليلي
+const scene=document.createElement('div');
+scene.className='scene';scene.setAttribute('aria-hidden','true');
+scene.innerHTML="<svg class=\"layer sky\" viewBox=\"0 0 1440 600\" preserveAspectRatio=\"xMidYMax slice\"><g class=\"sun\"><circle cx=\"1080\" cy=\"250\" r=\"130\" fill=\"#f6e3d3\" opacity=\".35\"/><circle cx=\"1080\" cy=\"250\" r=\"80\" fill=\"#f8e8d8\" opacity=\".9\"/></g><g class=\"moon\"><circle cx=\"1080\" cy=\"250\" r=\"80\" fill=\"#f4f1e4\"/><circle class=\"bite\" cx=\"1045\" cy=\"228\" r=\"68\"/></g><g fill=\"#fff\" opacity=\".8\"><path transform=\"translate(1137 186) scale(0.54)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1108 169) scale(0.55)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(279 42) scale(0.85)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(55 161) scale(0.84)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(309 181) scale(1.00)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1355 32) scale(1.28)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(43 94) scale(0.84)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1120 163) scale(1.15)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(112 115) scale(0.58)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(52 178) scale(0.66)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1332 218) scale(0.75)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1292 96) scale(0.70)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(112 40) scale(0.96)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1313 206) scale(0.86)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(331 151) scale(0.83)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1137 127) scale(0.53)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1099 107) scale(1.06)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1314 37) scale(1.17)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(158 35) scale(1.08)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1391 92) scale(1.07)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(362 138) scale(0.78)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/><path transform=\"translate(1119 35) scale(0.67)\" d=\"M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z\"/></g></svg><svg class=\"layer far\" viewBox=\"0 0 1440 600\" preserveAspectRatio=\"xMidYMax slice\"><path fill=\"#bfa79f\" d=\"M0 600 L0 420 L136 309 L330 405 L480 275 L643 415 L764 268 L915 385 L1050 308 L1205 385 L1340 235 L1440 398 L1440 600Z\"/><path fill=\"#9b8079\" d=\"M60 600L330 260L600 600Z\"/><path fill=\"#fbf6f2\" d=\"M330 260L278 326L305 314L327 338L350 312L384 328Z\"/>\n<path stroke=\"#3b2e2b\" stroke-width=\"4\" d=\"M330 262V205\"/><path fill=\"#3b2e2b\" d=\"M332 205L375 218L332 232Z\"/>\n</svg><svg class=\"layer mid\" viewBox=\"0 0 1440 600\" preserveAspectRatio=\"xMidYMax slice\"><path fill=\"#a88d85\" d=\"M0 600 L0 490 L133 386 L237 485 L344 396 L458 476 L544 353 L704 479 L822 379 L907 481 L1045 347 L1177 454 L1302 399 L1440 487 L1440 600Z\"/></svg><svg class=\"layer near\" viewBox=\"0 0 1440 600\" preserveAspectRatio=\"xMidYMax slice\"><path fill=\"#8a6f68\" d=\"M0 600 L0 560 L133 450 L279 548 L404 480 L529 557 L665 465 L791 559 L890 501 L991 546 L1086 498 L1204 541 L1285 499 L1360 542 L1440 471 L1440 600Z\"/></svg>";
+document.body.prepend(scene);
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const layers=[['.sky',.02],['.far',.05],['.mid',.09],['.near',.14]].map(([s,k])=>[scene.querySelector(s),k]);
+function move(){
+  if(calm.matches)return;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const y=max>0?scrollY/max*600:0;
+  layers.forEach(([el,k])=>el.style.transform=`translateY(${y*k}px)`);
+}
+addEventListener('scroll',move,{passive:true});move();
+
+const toggle=document.createElement('button');
+toggle.type='button';toggle.className='mode';
+function setNight(on){
+  document.body.classList.toggle('night',on);
+  toggle.textContent=on?'☀️':'🌙';
+  toggle.setAttribute('aria-label',on?'الوضع النهاري':'الوضع الليلي');
+}
+let saved=false;try{saved=localStorage.getItem('night')==='1'}catch(e){}
+setNight(saved);
+toggle.onclick=()=>{const on=!document.body.classList.contains('night');setNight(on);try{localStorage.setItem('night',on?'1':'0')}catch(e){}};
+document.querySelector('.nav').append(toggle);
+
+// حاسبة السعر
+const calc=document.getElementById('calc');
+if(calc){
+  const service=calc.querySelector('select'),qty=calc.querySelector('input'),row=calc.querySelector('.qty');
+  const total=calc.querySelector('output'),send=calc.querySelector('a');
+  const list={logo:{name:'تصميم لوقو + هوية بصرية',price:150},
+    ppt:{name:'عرض تقديمي',price:4,unit:'عدد الشرائح'},
+    video:{name:'مونتاج فيديو قصير',price:25,from:true},
+    research:{name:'تنسيق بحث',price:1,unit:'عدد الصفحات'},
+    project:{name:'تنسيق مشروع',price:10,unit:'عدد المشاريع'}};
+  function update(){
+    const s=list[service.value];
+    row.hidden=!s.unit;
+    if(s.unit)row.querySelector('span').textContent=s.unit;
+    const n=s.unit?Math.min(1000,Math.max(1,Math.floor(Number(qty.value))||1)):1;
+    const price=(s.from?'يبدأ من ':'')+s.price*n+' ريال';
+    total.textContent=price;
+    const msg=`السلام عليكم، أبغى ${s.name}${s.unit?` (${s.unit}: ${n})`:''}. السعر التقريبي: ${price}`;
+    send.href='https://wa.me/966537439959?text='+encodeURIComponent(msg);
+  }
+  service.onchange=()=>{qty.value=1;update()};qty.oninput=update;update();
+}

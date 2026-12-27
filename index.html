@@ -18,7 +18,7 @@
 <body>
 <nav class="nav">
   <a class="brand" href="index.html"><img src="brand.png" alt="">قِمّة</a>
-  <div><a href="index.html#services">الخدمات</a><a href="portfolio.html">أعمالنا</a><a href="index.html#faq">أسئلة</a></div>
+  <div><a href="index.html#services">الخدمات</a><a href="portfolio.html">أعمالنا</a><a href="index.html#price">احسب سعرك</a><a href="index.html#faq">أسئلة</a></div>
 </nav>
 <header class="hero">
   <img src="brand.png" alt="شعار قِمّة">
@@ -57,12 +57,25 @@
     </article>
   </div>
 </section>
+<section id="price">
+  <h2>احسب سعرك</h2>
+  <div id="calc" class="box">
+    <label>الخدمة
+      <select><option value="logo">تصميم لوقو + هوية بصرية</option><option value="ppt">عرض تقديمي</option><option value="video">مونتاج فيديو قصير</option><option value="research">تنسيق بحث</option><option value="project">تنسيق مشروع</option></select>
+    </label>
+    <label class="qty"><span>العدد</span><input type="number" min="1" max="1000" value="1" inputmode="numeric"></label>
+    <p>السعر التقريبي</p>
+    <output aria-live="polite"></output>
+    <p><small>السعر النهائي نتفق عليه على واتساب</small></p>
+    <a class="btn" target="_blank" rel="noopener">أرسل الطلب على واتساب</a>
+  </div>
+</section>
 <section>
   <h2>كيف تطلب؟</h2>
-  <ol class="grid steps">
+  <ol class="climb">
     <li><b>أرسل طلبك</b>اختر الخدمة وراسلنا على واتساب</li>
     <li><b>نتفق على التفاصيل</b>المطلوب والسعر وموعد التسليم</li>
-    <li><b>استلم عملك</b>نرسل لك العمل بعد تجهيزه</li>
+    <li class="top"><b>استلم عملك</b>نرسل لك العمل بعد تجهيزه</li>
   </ol>
 </section>
 <section>
@@ -85,5 +98,6 @@
 <footer>© <span id="year">2026</span> قِمّة | Qimmah – جميع الحقوق محفوظة</footer>
 <a class="wa-fixed" href="https://wa.me/966537439959?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener">تواصل عبر واتساب</a>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script src="effects.js"></script>
 </body>
 </html>

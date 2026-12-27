@@ -18,7 +18,7 @@
 <body>
 <nav class="nav">
   <a class="brand" href="index.html"><img src="brand.png" alt="">قِمّة</a>
-  <div><a href="index.html#services">الخدمات</a><a href="portfolio.html">أعمالنا</a><a href="index.html#faq">أسئلة</a></div>
+  <div><a href="index.html#services">الخدمات</a><a href="portfolio.html">أعمالنا</a><a href="index.html#price">احسب سعرك</a><a href="index.html#faq">أسئلة</a></div>
 </nav>
 <main>
 <h1>معرض أعمال قِمّة</h1>
@@ -68,5 +68,6 @@ const modal=document.getElementById('modal'),big=document.getElementById('modal-
 document.querySelectorAll('.zoom img').forEach(i=>i.parentElement.addEventListener('click',()=>{big.src=i.src;big.alt=i.alt;modal.showModal();}));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
 </script>
+<script src="effects.js"></script>
 </body>
 </html>
