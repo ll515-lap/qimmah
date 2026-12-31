@@ -88,3 +88,30 @@ section>h2,main>h1{width:fit-content;margin-inline:auto;margin-bottom:18px;paddi
 /* الشعار يندمج مع خلفية الموقع */
 .hero img,.brand img{mix-blend-mode:multiply;border-radius:0;box-shadow:none}
 .night .hero img{filter:invert(1);mix-blend-mode:screen;box-shadow:none}
+
+/* نماذج الأعمال في الرئيسية */
+.shot{color:inherit;text-decoration:none;font-weight:600;transition:transform .25s}
+.shot:hover{transform:translateY(-6px)}
+.shot img{width:100%;height:230px;object-fit:contain;background:#f2f2f2;border-radius:10px;margin-bottom:8px}
+
+/* الوضع الليلي: القائمة والبطاقات */
+.night{color-scheme:dark}
+.night .nav{background:#181b38}
+.night .nav a{color:#f4eeeb}
+.night .brand img{filter:invert(1);mix-blend-mode:screen}
+.night .card,.night .grid li,.night .box,.night details,.night .climb li{background:#262949;color:#f4eeeb}
+.night section>h2,.night main>h1{background:rgba(38,41,73,.9);color:#f4eeeb}
+.night main>h1{color:#f4eeeb}
+.night #calc select,.night #calc input{background:#181b38;color:#f4eeeb;border-color:#4a4d75}
+.night .card .price,.night .shot{color:#f4eeeb}
+.night .btn:not(.light){border:1px solid #6b6e99}
+.night .climb li::before{color:#e8c9b8}
+
+/* الجوال */
+@media(max-width:600px){
+  .nav{padding:6px 10px;row-gap:2px}
+  .nav div{order:3;width:100%;display:flex;justify-content:space-between;font-size:14px;white-space:nowrap}
+  .nav a{margin:0 4px}
+  .wa-fixed{width:54px;height:54px;padding:0;font-size:0;border-radius:50%;display:grid;place-items:center}
+  .wa-fixed::after{content:"💬";font-size:26px}
+}

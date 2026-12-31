@@ -33,8 +33,8 @@ if(calc){
   const total=calc.querySelector('output'),send=calc.querySelector('a');
   const list={logo:{name:'تصميم لوقو + هوية بصرية',price:150},
     ppt:{name:'عرض تقديمي',price:4,unit:'عدد الشرائح'},
-    video:{name:'مونتاج فيديو قصير',price:25,from:true},
-    research:{name:'تنسيق بحث',price:1,unit:'عدد الصفحات'},
+    video:{name:'مونتاج فيديو قصير',price:30,unit:'عدد مقاطع الـ30 ثانية'},
+    research:{name:'تنسيق بحث',price:2,unit:'عدد الصفحات'},
     project:{name:'تنسيق مشروع',price:10,unit:'عدد المشاريع'}};
   function update(){
     const s=list[service.value];
