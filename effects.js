@@ -26,7 +26,7 @@ setNight(saved);
 toggle.onclick=()=>{const on=!document.body.classList.contains('night');setNight(on);try{localStorage.setItem('night',on?'1':'0')}catch(e){}};
 document.querySelector('.nav').append(toggle);
 
-// حاسبة السعر
+// حاسبة السعر وسلة الطلب
 const calc=document.getElementById('calc');
 if(calc){
   const service=calc.querySelector('select'),qty=calc.querySelector('input'),row=calc.querySelector('.qty');
@@ -36,17 +36,72 @@ if(calc){
     video:{name:'مونتاج فيديو قصير',price:30,unit:'عدد مقاطع الـ30 ثانية'},
     research:{name:'تنسيق بحث',price:2,unit:'عدد الصفحات'},
     project:{name:'تنسيق مشروع',price:10,unit:'عدد المشاريع'}};
+  const cart=[];
+  total.previousElementSibling.textContent='المجموع التقريبي';
+  total.previousElementSibling.insertAdjacentHTML('beforebegin',
+    '<button type="button" class="add">+ أضف للطلب واختر خدمة ثانية</button><ul class="cart"></ul>');
+  send.insertAdjacentHTML('beforebegin',
+    '<label>متى تحتاجه؟ (اختياري)<input type="date" class="due"></label><label>تفاصيل الطلب (اختياري)<textarea rows="3" maxlength="500" placeholder="مثال: الألوان المفضلة، اسم المشروع"></textarea></label>');
+  const items=calc.querySelector('.cart'),due=calc.querySelector('.due'),notes=calc.querySelector('textarea');
+  const now=new Date();due.min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  function current(){
+    const s=list[service.value];
+    const n=s.unit?Math.min(1000,Math.max(1,Math.floor(Number(qty.value))||1)):1;
+    return {text:s.name+(s.unit?` (${s.unit}: ${n})`:''),price:s.price*n};
+  }
   function update(){
     const s=list[service.value];
     row.hidden=!s.unit;
     if(s.unit)row.querySelector('span').textContent=s.unit;
-    const n=s.unit?Math.min(1000,Math.max(1,Math.floor(Number(qty.value))||1)):1;
-    const price=(s.from?'يبدأ من ':'')+s.price*n+' ريال';
-    total.textContent=price;
-    const msg=`السلام عليكم، أبغى ${s.name}${s.unit?` (${s.unit}: ${n})`:''}. السعر التقريبي: ${price}`;
+    // الخدمة المختارة تنحسب مع اللي في السلة إلى أن تنضاف
+    const all=pending?[...cart,current()]:cart;
+    const sum=all.reduce((a,x)=>a+x.price,0);
+    total.textContent=sum+' ريال';
+    let msg='السلام عليكم، أبغى أطلب:\n'+all.map(x=>`• ${x.text}: ${x.price} ريال`).join('\n')+`\nالمجموع التقريبي: ${sum} ريال`;
+    if(due.value)msg+=`\nأحتاجه بتاريخ: ${due.value}`;
+    if(notes.value.trim())msg+=`\nالتفاصيل: ${notes.value.trim()}`;
     send.href='https://wa.me/966537439959?text='+encodeURIComponent(msg);
+    items.replaceChildren(...cart.map((x,i)=>{
+      const li=document.createElement('li'),span=document.createElement('span'),del=document.createElement('button');
+      span.textContent=`${x.text}: ${x.price} ريال`;
+      del.type='button';del.textContent='×';del.setAttribute('aria-label','حذف');
+      del.onclick=()=>{cart.splice(i,1);if(!cart.length)pending=true;update()};
+      li.append(span,del);return li;
+    }));
   }
-  service.onchange=()=>{qty.value=1;update()};qty.oninput=update;update();
+  let pending=true; // هل الاختيار الحالي ما انضاف للسلة؟
+  calc.querySelector('.add').onclick=()=>{
+    if(pending)cart.push(current());
+    pending=false;update();service.focus();
+  };
+  service.onchange=()=>{qty.value=1;pending=true;update()};
+  qty.oninput=()=>{pending=true;update()};
+  due.onchange=update;notes.oninput=update;update();
+}
+
+// شريط الصعود وزر العودة للقمة
+const bar=document.createElement('div');bar.className='progress';bar.setAttribute('aria-hidden','true');
+const up=document.createElement('button');up.type='button';up.className='to-top';up.textContent='⛰️';up.setAttribute('aria-label','ارجع للأعلى');
+up.onclick=()=>scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});
+document.body.append(bar,up);
+function climb(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;
+  up.classList.toggle('show',scrollY>500);
+}
+addEventListener('scroll',climb,{passive:true});climb();
+
+// ظهور تدريجي للأقسام
+if(!calm.matches&&'IntersectionObserver' in window){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});
+  document.querySelectorAll('main section').forEach(el=>{el.classList.add('reveal');seen.observe(el)});
+}
+
+// شهب في الليل
+for(let i=0;i<3;i++){
+  const star=document.createElement('i');star.className='shooting';
+  star.style.cssText=`top:${8+i*11}%;left:${55+i*14}%;animation-delay:${i*3.5}s`;
+  scene.append(star);
 }
 
 // الجوال: نعرض سلسلة الجبال كاملة

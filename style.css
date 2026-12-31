@@ -121,3 +121,24 @@ section>h2,main>h1{width:fit-content;margin-inline:auto;margin-bottom:18px;paddi
 .filters button[aria-pressed=true]{color:#fff}
 .night .filters button{background:#262949;color:#f4eeeb}
 .night .filters button[aria-pressed=true]{background:#f4eeeb;color:#181b38}
+
+/* سلة الطلب */
+#calc .add{font:inherit;background:none;border:2px dashed #8a6f68;color:inherit;border-radius:50px;padding:4px 18px;margin:8px 0;cursor:pointer}
+.cart{list-style:none;padding:0;margin:0}
+#calc .cart li{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:right;padding:6px 0;margin:0;background:none;box-shadow:none;border-radius:0;border-bottom:1px solid #c4aca4}
+.cart button{border:0;background:#8a6f68;color:#fff;border-radius:50%;width:28px;height:28px;flex:none;cursor:pointer}
+#calc textarea{display:block;width:100%;font:inherit;padding:8px;margin-top:4px;border:1px solid #c4aca4;border-radius:10px;resize:vertical;background:#fff;color:#222}
+.night #calc textarea{background:#181b38;color:#f4eeeb;border-color:#4a4d75}
+
+/* تأثيرات */
+.progress{position:fixed;top:0;right:0;left:0;height:4px;z-index:20;background:linear-gradient(to left,#8a6f68,#e8a87c);transform-origin:right;transform:scaleX(0)}
+.to-top{position:fixed;bottom:16px;left:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;box-shadow:0 4px 10px rgba(0,0,0,.25);cursor:pointer;z-index:15;opacity:0;visibility:hidden;transition:.3s}
+.to-top.show{opacity:1;visibility:visible}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.18)}
+.shooting{position:absolute;width:90px;height:2px;border-radius:2px;background:linear-gradient(to left,transparent,#fff);opacity:0;display:none}
+.night .shooting{display:block;animation:shoot 10s linear infinite}
+@keyframes shoot{0%{opacity:0;transform:rotate(-30deg) translateX(0)}2%{opacity:1}12%,100%{opacity:0;transform:rotate(-30deg) translateX(-280px)}}
+@media(prefers-reduced-motion:reduce){.night .shooting{display:none}}
