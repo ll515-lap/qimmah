@@ -31,7 +31,7 @@ const calc=document.getElementById('calc');
 if(calc){
   const service=calc.querySelector('select'),qty=calc.querySelector('input'),row=calc.querySelector('.qty');
   const total=calc.querySelector('output'),send=calc.querySelector('a');
-  const list={logo:{name:'تصميم لوقو + هوية بصرية',price:150},
+  const list={logo:{name:'تصميم لوقو + هوية بصرية',price:350},
     ppt:{name:'عرض تقديمي',price:4,unit:'عدد الشرائح'},
     video:{name:'مونتاج فيديو قصير',price:30,unit:'عدد مقاطع الـ30 ثانية'},
     research:{name:'تنسيق بحث',price:2,unit:'عدد الصفحات'},

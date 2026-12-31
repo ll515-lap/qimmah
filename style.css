@@ -115,3 +115,9 @@ section>h2,main>h1{width:fit-content;margin-inline:auto;margin-bottom:18px;paddi
   .wa-fixed{width:54px;height:54px;padding:0;font-size:0;border-radius:50%;display:grid;place-items:center}
   .wa-fixed::after{content:"💬";font-size:26px}
 }
+
+/* أزرار الفلترة: كتابة واضحة في النهار والليل */
+.filters button{color:#222}
+.filters button[aria-pressed=true]{color:#fff}
+.night .filters button{background:#262949;color:#f4eeeb}
+.night .filters button[aria-pressed=true]{background:#f4eeeb;color:#181b38}
